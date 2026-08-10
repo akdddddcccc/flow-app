@@ -59,6 +59,56 @@
 
 final result: passed
 
+## 灵感库入口与沉浸式素材库
+
+- source visual truth:
+  - `C:/Users/27851/Downloads/6652091F68ABD38CF501D58C7A0ED959.png`（声音素材库，1284 × 2778）
+  - `C:/Users/27851/Downloads/64FADA81F0E1F4C57222F7D2450603A1.png`（图片素材库，1284 × 2778）
+- implementation screenshots:
+  - `qa/inspiration-landing-430x900.png`
+  - `qa/inspiration-sound-430x900.png`
+  - `qa/inspiration-picture-430x900.png`
+- same-input comparisons:
+  - `qa/compare-sound.png`
+  - `qa/compare-picture.png`
+- viewport: 430 × 900 CSS px
+- states: 找灵感 / 灵感库入口；声音素材库；图片素材库
+
+### Full-view comparison evidence
+
+- 参考稿和实现截图已分别合并到同一张声音对比图与图片对比图中。
+- 声音素材库延续黑底、胶囊搜索、单列大声纹与圆形播放键的主要节奏。
+- 图片素材库延续黑底、胶囊搜索与双列连续浏览；实现使用不等高瀑布流，减少列表式元信息干扰。
+- “找灵感”首层不再同时展开所有分类和筛选器，只显示声音、图片、文字三个入口；进入素材库后底部主导航完全隐藏。
+
+### Required fidelity surfaces
+
+- Fonts and typography: 标题、素材数与搜索层级清晰；声音和图片内容不叠加额外作者、标签和筛选说明。
+- Spacing and layout rhythm: 入口页使用三个大触控卡片；二级页顶部固定返回与搜索，内容在独立滚动区继续浏览。
+- Colors and visual tokens: 二级素材库沿用参考稿黑白高对比；首层仍服从 Flow 当前浅色产品框架。
+- Image quality and asset fidelity: 图片瀑布流全部复用项目内 XD 与演示素材，无占位图；声音声纹复用现有本地资产。
+- Copy and content: 声音 19 条、图片 20 条、文字 21 条，三类均可铺满并独立搜索。
+
+### Findings and comparison history
+
+1. Earlier finding [P1]: 素材库最初作为“找灵感”内部覆盖层，底部主导航仍然露出，二级页面层级不成立。
+   - Fix: 将素材库提升为独立导航屏幕，并设为沉浸式页面；返回只回到灵感库入口。
+2. Earlier finding [P2]: 旧发现页把分类、标签、结果与筛选集中在同一层，浏览入口产生明显视觉负担。
+   - Fix: 拆成“入口选择 → 专属素材库”两层，删除二级页非必要元信息。
+3. Earlier finding [P2]: 页面切换仍带水平位移，和本轮静态、克制的视觉方向不一致。
+   - Fix: 全部屏幕切换收敛为短淡入淡出；按钮只保留轻微按压反馈，无斜向位移或抖动。
+4. Post-fix evidence: 430 × 900 实测底部导航在二级页数量为 0；图片搜索“猫”得到 2 条结果；控制台错误为 0。
+
+### Verification
+
+- production build: passed（6599 modules）
+- console errors: none
+- navigation path: 灵感库 → 声音素材库 → 返回 → 图片素材库 → 返回
+- search: passed
+- bottom navigation hidden in libraries: passed
+
+final result: passed
+
 ## 音频声纹、Apple 式动效与 Flow 品牌图标
 
 - source visual truth: `/var/folders/37/zml8vmpx4fd234rbxq8nr4sr0000gn/T/codex-clipboard-b5fff2c2-7363-42cb-8324-00ac44dc539e.png`

@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
-import type { ReactNode } from "react";
-import { FileText, Music2, Palette, Pause, Play, Search, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, FileText, Image as ImageIcon, Music2, Pause, Play, Search, X } from "lucide-react";
+import { motion } from "motion/react";
 import { useFlowStore } from "../../data/store";
 import type { Fragment, MediaKind } from "../../data/types";
 import { useNav } from "../../nav";
@@ -11,168 +10,203 @@ import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { EmptyState } from "../states/States";
 import waveformAsset from "../../../assets/content/fragments/xd-audio-waveform.png";
 
-type InspirationFilter = "all" | MediaKind;
-
-const FILTERS: Array<{ id: InspirationFilter; label: string }> = [
-  { id: "all", label: "全部" },
-  { id: "sound", label: "声音" },
-  { id: "pic", label: "图像" },
-  { id: "text", label: "文字" },
+const LIBRARIES: Array<{
+  kind: MediaKind;
+  title: string;
+  description: string;
+  Icon: typeof Music2;
+}> = [
+  { kind: "sound", title: "声音素材库", description: "旋律、节奏、人声与环境采样", Icon: Music2 },
+  { kind: "pic", title: "图片素材库", description: "色彩、构图、摄影与视觉片段", Icon: ImageIcon },
+  { kind: "text", title: "文字素材库", description: "歌词、短句、故事与未完成的想法", Icon: FileText },
 ];
 
 export function DiscoverScreen() {
   const { state } = useFlowStore();
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<InspirationFilter>("all");
-  const reduceMotion = useReducedMotion();
+  const nav = useNav();
 
-  const fragments = useMemo(() => {
-    const keyword = query.trim().toLowerCase();
-    return Object.values(state.fragments)
-      .filter((fragment) => filter === "all" || fragment.media.kind === filter)
-      .filter((fragment) => {
-        if (!keyword) return true;
-        const author = state.users[fragment.authorId];
-        return `${fragment.title} ${fragment.media.text ?? ""} ${author?.name ?? ""}`
-          .toLowerCase()
-          .includes(keyword);
-      })
-      .sort((a, b) => b.createdAt - a.createdAt);
-  }, [filter, query, state.fragments, state.users]);
+  const counts = useMemo(() => {
+    const result: Record<MediaKind, number> = { sound: 0, pic: 0, text: 0 };
+    Object.values(state.fragments).forEach((fragment) => result[fragment.media.kind]++);
+    return result;
+  }, [state.fragments]);
 
   return (
-    <div className="flex h-full flex-col overflow-hidden">
-      <header className="shrink-0 px-5 pb-3 pt-4">
-        <div>
-          <h1 className="text-[22px] font-bold">找灵感</h1>
-          <p className="mt-1 text-[12px]" style={{ color: "var(--flow-muted)" }}>
-            收集一段声音、一幅画或一句还没写完的话
-          </p>
-        </div>
-
-        <label className="mt-4 flex items-center gap-2 rounded-2xl px-3.5" style={{ background: "var(--flow-warm)" }}>
-          <Search size={18} color="var(--flow-muted)" aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="搜索灵感碎片……"
-            className="min-w-0 flex-1 bg-transparent py-3 text-[14px] outline-none placeholder:text-[var(--flow-muted)]"
-          />
-          {query && (
-            <button type="button" onClick={() => setQuery("")} aria-label="清空搜索" className="grid size-7 place-items-center rounded-full bg-white">
-              <X size={14} color="var(--flow-muted)" />
-            </button>
-          )}
-        </label>
-
-        <div className="mt-3 flex gap-2 overflow-x-auto" aria-label="灵感类型">
-          {FILTERS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setFilter(item.id)}
-              aria-pressed={filter === item.id}
-              className="shrink-0 rounded-full px-4 py-2 text-[12px] font-medium transition-colors"
-              style={{
-                background: filter === item.id ? "black" : "var(--flow-warm)",
-                color: filter === item.id ? "white" : "var(--flow-muted)",
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+    <div className="relative flex h-full flex-col overflow-hidden bg-white">
+      <header className="shrink-0 px-5 pb-4 pt-5">
+        <h1 className="text-[24px] font-bold tracking-[-0.02em]">灵感库</h1>
+        <p className="mt-1 text-[12px]" style={{ color: "var(--flow-muted)" }}>先选一种素材，再沉浸地浏览</p>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-32 pt-1">
-        <div className="mb-3 flex items-center justify-between">
-          <p className="text-[12px] font-semibold">{FILTERS.find((item) => item.id === filter)?.label}灵感</p>
-          <p className="text-[11px]" style={{ color: "var(--flow-muted)" }}>{fragments.length} 条</p>
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-32">
+        <div className="space-y-3">
+          {LIBRARIES.map(({ kind, title, description, Icon }) => (
+            <motion.button
+              key={kind}
+              type="button"
+              onClick={() => nav.push({ name: "inspirationLibrary", kind })}
+              className="flex min-h-[124px] w-full items-center gap-4 rounded-[28px] p-5 text-left"
+              style={{ background: "var(--flow-warm)" }}
+              whileTap={{ scale: 0.985 }}
+              transition={flowMotion.press}
+            >
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white">
+                <Icon size={21} color="var(--flow-blue)" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[17px] font-semibold">{title}</span>
+                <span className="mt-1 block text-[11px] leading-5" style={{ color: "var(--flow-muted)" }}>{description}</span>
+              </span>
+              <span className="self-start pt-1 text-[11px]" style={{ color: "var(--flow-muted)" }}>{counts[kind]}</span>
+            </motion.button>
+          ))}
         </div>
-
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={`${filter}-${query}`}
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduceMotion ? undefined : { opacity: 0 }}
-            transition={flowMotion.fade}
-          >
-            {fragments.length ? (
-              <div className="space-y-3">
-                {fragments.map((fragment) => <InspirationCard key={fragment.id} fragment={fragment} />)}
-              </div>
-            ) : (
-              <EmptyState title="没有找到相关灵感" hint="换一个关键词或类型试试" />
-            )}
-          </motion.div>
-        </AnimatePresence>
       </div>
     </div>
   );
 }
 
-function InspirationCard({ fragment }: { fragment: Fragment }) {
+export function InspirationLibraryScreen({ kind }: { kind: MediaKind }) {
+  const { state } = useFlowStore();
+  const nav = useNav();
+  const [query, setQuery] = useState("");
+  const title = LIBRARIES.find((item) => item.kind === kind)?.title ?? "灵感库";
+
+  const fragments = useMemo(() => {
+    const keyword = query.trim().toLowerCase();
+    return Object.values(state.fragments)
+      .filter((fragment) => fragment.media.kind === kind)
+      .filter((fragment) => {
+        if (!keyword) return true;
+        const author = state.users[fragment.authorId];
+        return `${fragment.title} ${fragment.media.text ?? ""} ${author?.name ?? ""}`.toLowerCase().includes(keyword);
+      })
+      .sort((a, b) => b.createdAt - a.createdAt);
+  }, [kind, query, state.fragments, state.users]);
+
+  return (
+    <div className="flex h-full flex-col bg-black text-white">
+      <header className="shrink-0 px-5 pb-4 pt-4">
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={nav.back} aria-label="返回灵感库" className="grid size-11 shrink-0 place-items-center rounded-full bg-white/12">
+            <ArrowLeft size={21} />
+          </button>
+          <div className="min-w-0">
+            <h1 className="text-[20px] font-semibold">{title}</h1>
+            <p className="mt-0.5 text-[10px] text-white/48">{fragments.length} 条素材</p>
+          </div>
+        </div>
+
+        <label className="mt-4 flex h-12 items-center gap-2 rounded-full border-2 border-white/72 px-4">
+          <Search size={17} className="shrink-0 text-white/72" aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="关键词搜索"
+            aria-label={`搜索${title}`}
+            className="min-w-0 flex-1 bg-transparent text-[13px] text-white outline-none placeholder:text-white/62"
+          />
+          {query && (
+            <button type="button" onClick={() => setQuery("")} aria-label="清空搜索" className="grid size-7 place-items-center rounded-full bg-white/12">
+              <X size={14} />
+            </button>
+          )}
+        </label>
+      </header>
+
+      <main className="min-h-0 flex-1 overflow-y-auto px-5 pb-10 pt-2">
+        {fragments.length === 0 ? (
+          <EmptyState title="没有找到相关素材" hint="换一个关键词试试" />
+        ) : kind === "sound" ? (
+          <SoundLibrary fragments={fragments} />
+        ) : kind === "pic" ? (
+          <PictureLibrary fragments={fragments} />
+        ) : (
+          <TextLibrary fragments={fragments} />
+        )}
+      </main>
+    </div>
+  );
+}
+
+function SoundLibrary({ fragments }: { fragments: Fragment[] }) {
+  return <div className="space-y-5">{fragments.map((fragment, index) => <SoundMaterial key={fragment.id} fragment={fragment} featured={index % 3 !== 2} />)}</div>;
+}
+
+function SoundMaterial({ fragment, featured }: { fragment: Fragment; featured: boolean }) {
   const { state } = useFlowStore();
   const nav = useNav();
   const { toggle, isCurrent } = usePlayer();
   const author = state.users[fragment.authorId];
   const playing = isCurrent(fragment.id);
+  const duration = fragment.media.duration ?? 12;
 
-  if (fragment.media.kind === "pic") {
-    return (
+  return (
+    <div
+      className={`relative overflow-hidden rounded-[24px] ${featured ? "min-h-[126px] p-4" : "min-h-[104px] px-2 py-3"}`}
+      style={{ background: featured ? "rgba(255,255,255,0.28)" : "transparent" }}
+    >
+      <ImageWithFallback src={waveformAsset} alt="" className="pointer-events-none absolute bottom-4 left-[92px] right-4 h-[54px] w-[calc(100%_-_110px)] object-fill opacity-70" />
       <button
         type="button"
         onClick={() => nav.push({ name: "detail", targetId: fragment.id })}
-        className="flex w-full gap-3 rounded-[22px] bg-[var(--flow-warm)] p-3 text-left active:opacity-80"
+        className="relative z-10 block max-w-[72%] truncate pl-[72px] text-left text-[14px] font-medium text-white/72"
       >
-        <ImageWithFallback src={fragment.media.src ?? ""} alt={fragment.title} className="size-[88px] shrink-0 rounded-[16px] object-cover" />
-        <CardCopy fragment={fragment} author={author?.name} icon={<Palette size={15} />} />
+        {fragment.title}
       </button>
-    );
-  }
-
-  if (fragment.media.kind === "sound") {
-    const duration = fragment.media.duration ?? 12;
-    return (
-      <div className="relative flex min-h-[92px] overflow-hidden rounded-[22px] bg-[var(--flow-warm)] p-3">
-        <ImageWithFallback src={waveformAsset} alt="" className="pointer-events-none absolute inset-x-16 bottom-0 h-12 w-[calc(100%_-_76px)] object-fill opacity-[0.12]" />
-        <button
-          type="button"
-          aria-label={playing ? "暂停" : "播放"}
-          onClick={() => toggle({ id: fragment.id, title: fragment.title, subtitle: author?.name, duration })}
-          className="relative z-10 mr-3 grid size-11 shrink-0 place-items-center self-center rounded-full bg-white"
-        >
-          {playing ? <Pause size={17} fill="var(--flow-blue)" color="var(--flow-blue)" /> : <Play size={17} fill="var(--flow-blue)" color="var(--flow-blue)" />}
-        </button>
-        <button type="button" onClick={() => nav.push({ name: "detail", targetId: fragment.id })} className="relative z-10 min-w-0 flex-1 text-left">
-          <CardCopy fragment={fragment} author={`${author?.name ?? ""} · ${fmtTime(duration)}`} icon={<Music2 size={15} />} />
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={() => nav.push({ name: "detail", targetId: fragment.id })}
-      className="w-full rounded-[22px] border border-black/[0.06] bg-white p-4 text-left active:bg-black/[0.02]"
-    >
-      <p className="line-clamp-4 text-[15px] leading-7">{fragment.media.text}</p>
-      <div className="mt-4"><CardCopy fragment={fragment} author={author?.name} icon={<FileText size={15} />} compact /></div>
-    </button>
+      <button
+        type="button"
+        aria-label={playing ? `暂停${fragment.title}` : `播放${fragment.title}`}
+        onClick={() => toggle({ id: fragment.id, title: fragment.title, subtitle: author?.name, duration })}
+        className="absolute bottom-4 left-4 z-20 grid size-14 place-items-center rounded-full bg-white/72 text-black active:scale-[0.97]"
+      >
+        {playing ? <Pause size={20} fill="black" /> : <Play size={20} fill="black" />}
+      </button>
+      <span className="absolute bottom-3 right-4 z-10 text-[9px] text-white/36">{fmtTime(duration)}</span>
+    </div>
   );
 }
 
-function CardCopy({ fragment, author, icon, compact = false }: { fragment: Fragment; author?: string; icon: ReactNode; compact?: boolean }) {
+function PictureLibrary({ fragments }: { fragments: Fragment[] }) {
+  const nav = useNav();
   return (
-    <span className="block min-w-0 flex-1">
-      {!compact && <span className="block truncate text-[14px] font-semibold">{fragment.title}</span>}
-      <span className={`${compact ? "mt-0" : "mt-2"} flex items-center gap-1.5 text-[11px]`} style={{ color: "var(--flow-muted)" }}>
-        {icon}<span className="truncate">{compact ? fragment.title : author}</span>
-      </span>
-      {compact && <span className="mt-1 block text-[10px]" style={{ color: "var(--flow-muted)" }}>{author}</span>}
-    </span>
+    <div className="columns-2 gap-3">
+      {fragments.map((fragment, index) => (
+        <button
+          key={fragment.id}
+          type="button"
+          onClick={() => nav.push({ name: "detail", targetId: fragment.id })}
+          aria-label={`查看${fragment.title}`}
+          className="mb-3 block w-full break-inside-avoid overflow-hidden rounded-[20px] bg-white/10 active:opacity-80"
+        >
+          <ImageWithFallback
+            src={fragment.media.src ?? ""}
+            alt={fragment.title}
+            className={`w-full object-cover ${index % 4 === 1 ? "aspect-[4/5]" : index % 4 === 2 ? "aspect-[5/4]" : "aspect-square"}`}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function TextLibrary({ fragments }: { fragments: Fragment[] }) {
+  const { state } = useFlowStore();
+  const nav = useNav();
+  return (
+    <div className="space-y-3">
+      {fragments.map((fragment) => (
+        <button
+          key={fragment.id}
+          type="button"
+          onClick={() => nav.push({ name: "detail", targetId: fragment.id })}
+          className="w-full rounded-[22px] border border-white/12 bg-white/[0.07] p-4 text-left active:bg-white/10"
+        >
+          <p className="text-[15px] leading-7 text-white/88">{fragment.media.text}</p>
+          <p className="mt-4 text-[10px] text-white/42">{fragment.title} · {state.users[fragment.authorId]?.name}</p>
+        </button>
+      ))}
+    </div>
   );
 }

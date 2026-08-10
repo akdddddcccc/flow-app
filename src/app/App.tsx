@@ -7,7 +7,7 @@ import { PlayerProvider } from "./player";
 import { BottomNav } from "./components/BottomNav";
 import { MiniPlayer } from "./components/player/Players";
 import { HomeScreen } from "./components/screens/HomeScreen";
-import { DiscoverScreen } from "./components/screens/DiscoverScreen";
+import { DiscoverScreen, InspirationLibraryScreen } from "./components/screens/DiscoverScreen";
 import { ProfileScreen } from "./components/screens/ProfileScreen";
 import { DraftsScreen } from "./components/screens/DraftsScreen";
 import { CreateEntryScreen } from "./components/screens/CreateEntryScreen";
@@ -20,6 +20,7 @@ function CurrentScreen({ screen }: { screen: Screen }) {
   switch (screen.name) {
     case "home": return <HomeScreen />;
     case "discover": return <DiscoverScreen />;
+    case "inspirationLibrary": return <InspirationLibraryScreen kind={screen.kind} />;
     case "profile": return <ProfileScreen />;
     case "drafts": return <DraftsScreen />;
     case "createEntry": return <CreateEntryScreen />;
@@ -40,17 +41,14 @@ function screenIdentity(screen: Screen) {
 }
 
 const screenVariants = {
-  enter: ({ direction, kind }: { direction: number; kind: string }) => ({
+  enter: () => ({
     opacity: 0,
-    x: kind === "tab" ? direction * 8 : direction * 20,
   }),
   center: {
     opacity: 1,
-    x: 0,
   },
-  exit: ({ direction, kind }: { direction: number; kind: string }) => ({
+  exit: () => ({
     opacity: 0,
-    x: kind === "tab" ? direction * -6 : direction * -18,
   }),
 };
 
@@ -58,7 +56,11 @@ function Shell() {
   const { current, motion: navMotion } = useNav();
   const reduceMotion = useReducedMotion();
   // 全屏沉浸式屏幕（自带顶部返回栏）隐藏底部 Tab
-  const immersive = current.name === "continueFlow" || current.name === "flowMap" || current.name === "detail";
+  const immersive =
+    current.name === "continueFlow" ||
+    current.name === "flowMap" ||
+    current.name === "detail" ||
+    current.name === "inspirationLibrary";
 
   return (
     <div className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden">

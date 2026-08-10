@@ -7,10 +7,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { MediaKind } from "./data/types";
 
 export type Screen =
   | { name: "home" }
   | { name: "discover" }
+  | { name: "inspirationLibrary"; kind: MediaKind }
   | { name: "profile" }
   | { name: "drafts" }
   | { name: "createEntry" }
