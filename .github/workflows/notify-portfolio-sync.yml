@@ -1,0 +1,27 @@
+name: Notify portfolio demo sync
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger portfolio-app-demos sync
+        env:
+          GH_TOKEN: ${{ secrets.PORTFOLIO_SYNC_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "PORTFOLIO_SYNC_TOKEN is not configured; skipping instant sync."
+            echo "The parent repository's scheduled sync remains enabled as a fallback."
+            exit 0
+          fi
+
+          gh api \
+            --method POST \
+            repos/akdddddcccc/portfolio-app-demos/dispatches \
+            -f event_type=flow-app-updated
