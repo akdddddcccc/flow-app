@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Play, Pause, X, SkipBack, SkipForward } from "lucide-react";
+import { Play, Pause, X, SkipBack, SkipForward } from "@/app/components/icons/Glyphs";
 import { AnimatePresence, motion } from "motion/react";
 import { usePlayer, fmtTime } from "../../player";
 import { ImageWithFallback } from "../figma/ImageWithFallback";

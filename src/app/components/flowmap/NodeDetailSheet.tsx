@@ -1,4 +1,4 @@
-import { Play, Pause, GitBranch, Lock, X, ArrowUpRight } from "lucide-react";
+import { Play, Pause, GitBranch, Lock, X, ArrowUpRight } from "@/app/components/icons/Glyphs";
 import { motion } from "motion/react";
 import type { FlowNode } from "../../data/types";
 import { useFlowStore, canContinue } from "../../data/store";

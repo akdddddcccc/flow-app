@@ -1,18 +1,8 @@
-// 复用真实 Figma 字形（src/imports/流2）渲染 Flow 的核心对象图标。
-// 白色图形置于蓝色圆角容器；completed 用蓝→品红渐变 + 黄色对勾角标。
-import svgPaths from "@/imports/流2/svg-6fnpztong6";
-import { Check } from "lucide-react";
+import { Check, Flow, FlowSource, Fragment } from "./Glyphs";
 
 export type FlowIconKind = "source" | "flow" | "fragment";
 
-const GLYPH: Record<FlowIconKind, { path: string; vb: string }> = {
-  // 源：实心圆（viewBox 17×17）
-  source: { path: svgPaths.p8c21e00, vb: "0 0 17 17" },
-  // 流：分支连接字形（viewBox ≈ 21×27）
-  flow: { path: svgPaths.pff0f680, vb: "0 0 21 27" },
-  // 灵感碎片：互扣拼块字形（viewBox ≈ 24×23）
-  fragment: { path: svgPaths.pf9ca500, vb: "0 0 24 23" },
-};
+const GLYPH = { source: FlowSource, flow: Flow, fragment: Fragment };
 
 export function FlowGlyph({
   kind,
@@ -23,19 +13,8 @@ export function FlowGlyph({
   size?: number;
   color?: string;
 }) {
-  const g = GLYPH[kind];
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox={g.vb}
-      fill="none"
-      aria-hidden="true"
-      style={{ display: "block" }}
-    >
-      <path d={g.path} fill={color} />
-    </svg>
-  );
+  const Glyph = GLYPH[kind];
+  return <Glyph size={size} color={color} aria-hidden="true" className="block" />;
 }
 
 /** 带蓝色圆角容器的图标徽章，用于卡片 / 节点 / 列表。 */
@@ -51,7 +30,7 @@ export function FlowIcon({
   selected?: boolean;
 }) {
   const radius = Math.round(size * 0.32);
-  const glyphSize = Math.round(size * 0.5);
+  const glyphSize = Math.max(12, Math.round(size * 0.62));
   return (
     <span
       className="relative inline-grid shrink-0 place-items-center"

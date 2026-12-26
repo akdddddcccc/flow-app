@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft } from "@/app/components/icons/Glyphs";
 import type { ReactNode } from "react";
 import { useNav } from "../nav";
 import { FlowLogo } from "./FlowLogo";

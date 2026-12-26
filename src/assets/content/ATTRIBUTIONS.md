@@ -14,7 +14,7 @@ The credited stock images below are used under the Unsplash License. Behance and
 
 - `fragments/xd-*.jpg` — inspiration-search artwork supplied inside the user's `flow app.xd` source file and reused for this interactive prototype.
 - `fragments/xd-audio-waveform.png` — rasterized from the original XD audio component's `声波2` source geometry and opacity treatment.
-- `public/flow-app-icon.png` — official Flow app icon supplied by the user.
+- `public/flow-app-icon.svg` and its PNG export use the Flow navigation mark adapted from the user's original branching symbol.
 
 ## Avatars
 

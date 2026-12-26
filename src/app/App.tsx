@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Toaster } from "sonner";
+import { CheckCircle2, X } from "./components/icons/Glyphs";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
 import { FlowStoreProvider } from "./data/store";
 import { NavProvider, useNav, type Screen } from "./nav";
@@ -111,7 +112,7 @@ export default function App() {
               >
                 <Shell />
               </div>
-              <Toaster position="top-center" richColors />
+              <Toaster position="top-center" richColors icons={{ success: <CheckCircle2 size={16} />, error: <X size={16} /> }} />
             </div>
           </NavProvider>
         </PlayerProvider>

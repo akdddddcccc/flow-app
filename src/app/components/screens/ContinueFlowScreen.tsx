@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Play, Pause, CheckCircle2 } from "lucide-react";
+import { Play, Pause, CheckCircle2 } from "@/app/components/icons/Glyphs";
 import { toast } from "sonner";
 import { useFlowStore } from "../../data/store";
 import { ROLE_LIST, type Media, type Role, type Draft } from "../../data/types";
@@ -251,7 +251,7 @@ export function ContinueFlowScreen({
             className="flex w-full items-center gap-3 rounded-2xl border p-3 text-left"
             style={{ borderColor: markComplete ? "var(--flow-blue)" : "var(--flow-gray)" }}
           >
-            <CheckCircle2 size={20} color={markComplete ? "var(--flow-blue)" : "var(--flow-gray)"} fill={markComplete ? "var(--flow-blue)" : "none"} />
+            <CheckCircle2 size={20} color={markComplete ? "var(--flow-blue)" : "var(--flow-gray)"} />
             <span className="flex-1 text-[13px]">标记后仍可被继续续流，不会关闭整棵树</span>
           </button>
           {markComplete && (

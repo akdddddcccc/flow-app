@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, FileText, Image as ImageIcon, Music2, Pause, Play, Search, X } from "lucide-react";
+import { ArrowLeft, FileText, ImageIcon, Music2, Pause, Play, Search, X } from "@/app/components/icons/Glyphs";
 import { motion } from "motion/react";
 import { useFlowStore } from "../../data/store";
 import type { Fragment, MediaKind } from "../../data/types";

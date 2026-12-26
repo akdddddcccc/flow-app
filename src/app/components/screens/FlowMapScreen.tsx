@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, useEffect, useCallback } from "react";
-import { ZoomIn, ZoomOut, Locate, List, GitBranch, Play, RotateCw, Minimize2 } from "lucide-react";
+import { ZoomIn, ZoomOut, Locate, List, GitBranch, Play, RotateCw, Minimize2 } from "@/app/components/icons/Glyphs";
 import { AnimatePresence, motion } from "motion/react";
 import { useFlowStore, selectNodesOfFlow } from "../../data/store";
 import { layoutFlow, type LayoutResult } from "../../data/layout";

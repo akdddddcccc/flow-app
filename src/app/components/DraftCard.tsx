@@ -1,4 +1,4 @@
-import { FileText, Copy, Trash2, PenLine } from "lucide-react";
+import { FileText, Copy, Trash2, PenLine } from "@/app/components/icons/Glyphs";
 import type { Draft } from "../data/types";
 import { useFlowStore } from "../data/store";
 import { useNav } from "../nav";

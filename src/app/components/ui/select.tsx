@@ -6,7 +6,7 @@ import {
   CheckIcon,
   ChevronDownIcon,
   ChevronUpIcon,
-} from "lucide-react";
+} from "@/app/components/icons/Glyphs";
 
 import { cn } from "./utils";
 

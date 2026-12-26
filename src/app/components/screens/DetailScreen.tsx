@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Play, Pause, Heart, Bookmark, GitBranch, Send, Puzzle } from "lucide-react";
+import { Play, Pause, Heart, Bookmark, GitBranch, Send, Puzzle } from "@/app/components/icons/Glyphs";
 import { useFlowStore, selectNodesOfFlow, canContinue } from "../../data/store";
 import { LICENSE_LABEL } from "../../data/types";
 import { useNav } from "../../nav";

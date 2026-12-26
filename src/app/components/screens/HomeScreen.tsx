@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell } from "lucide-react";
+import { Bell } from "@/app/components/icons/Glyphs";
 import { useFlowStore, selectNodesOfFlow } from "../../data/store";
 import { FlowLogo } from "../FlowLogo";
 import { ProjectCard } from "../ContentCard";

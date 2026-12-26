@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Play, Pause, Heart, GitBranch } from "lucide-react";
+import { Play, Pause, Heart, GitBranch } from "@/app/components/icons/Glyphs";
 import { motion, useReducedMotion } from "motion/react";
 import type { FlowCardTone, FlowProject, Fragment } from "../data/types";
 import { ImageWithFallback } from "./figma/ImageWithFallback";

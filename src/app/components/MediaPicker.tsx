@@ -1,4 +1,4 @@
-import { Music, ImageIcon, Type, X, Puzzle } from "lucide-react";
+import { Music, ImageIcon, Type, X, Puzzle } from "@/app/components/icons/Glyphs";
 import type { Media, Fragment } from "../data/types";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { fmtTime } from "../player";

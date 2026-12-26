@@ -1,15 +1,13 @@
 import { motion } from "motion/react";
+import type { ComponentType, SVGProps } from "react";
 import { useNav, type Screen } from "../nav";
-import homeIcon from "../../assets/figma-bottom-nav/home-icon.svg";
-import discoverIcon from "../../assets/figma-bottom-nav/discover-icon.svg";
-import createButton from "../../assets/figma-bottom-nav/create-button.svg";
-import profileIcon from "../../assets/figma-bottom-nav/profile-icon.svg";
+import { HomeIcon, DiscoverIcon, CreateIcon, ProfileIcon } from "./icons/Glyphs";
 import { flowMotion } from "../motion";
 
 type TabDef = {
   name: "home" | "discover" | "profile";
   label: string;
-  icon?: string;
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
   center: string;
   nodeId: string;
 };
@@ -17,12 +15,12 @@ type TabDef = {
 /**
  * 直接对应 Figma `test_function` 节点 582:168。
  * 这里刻意不是四等分居中：原稿对三个普通 Tab 做了 8px 的光学校正，
- * 发布按钮固定在 62.5% 位置，并使用原始 141×123 矢量资产。
+ * 发布按钮固定在 62.5% 位置。
  */
 const TABS: TabDef[] = [
-  { name: "home", label: "续流", icon: homeIcon, center: "14.360465%", nodeId: "582:169" },
-  { name: "discover", label: "找灵感", icon: discoverIcon, center: "39.360465%", nodeId: "582:175" },
-  { name: "profile", label: "我的", icon: profileIcon, center: "85.639535%", nodeId: "582:185" },
+  { name: "home", label: "续流", Icon: HomeIcon, center: "14.360465%", nodeId: "582:169" },
+  { name: "discover", label: "找灵感", Icon: DiscoverIcon, center: "39.360465%", nodeId: "582:175" },
+  { name: "profile", label: "我的", Icon: ProfileIcon, center: "85.639535%", nodeId: "582:185" },
 ];
 
 export function BottomNav() {
@@ -42,18 +40,15 @@ export function BottomNav() {
         type="button"
         onClick={() => nav.push({ name: "createEntry" })}
         aria-label="创作"
-        className="absolute top-[-1px] h-16 w-[117px] -translate-x-1/2 overflow-visible"
+        className="absolute top-[-1px] grid h-16 w-[117px] -translate-x-1/2 place-items-start justify-center"
         style={{ left: "62.5%" }}
         whileTap={{ scale: 0.97 }}
         transition={flowMotion.press}
         data-node-id="582:181"
       >
-        <img
-          src={createButton}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[-5px] h-[123px] w-[141px] max-w-none -translate-x-1/2"
-        />
+        <span className="mt-1 grid h-[50px] w-[54px] place-items-center rounded-[17px] bg-[var(--flow-blue)] text-white">
+          <CreateIcon aria-hidden="true" width={24} height={24} />
+        </span>
       </motion.button>
 
       <TabBtn tab={TABS[2]} active={rootName === "profile"} />
@@ -79,17 +74,7 @@ function TabBtn({ tab, active }: { tab: TabDef; active: boolean }) {
       transition={flowMotion.settle}
       data-node-id={tab.nodeId}
     >
-      <img
-        src={tab.icon}
-        alt=""
-        aria-hidden="true"
-        className="size-[22px] shrink-0"
-        style={{
-          filter: active
-            ? "brightness(0) saturate(100%) invert(30%) sepia(99%) saturate(4100%) hue-rotate(229deg) brightness(91%) contrast(107%)"
-            : "none",
-        }}
-      />
+      <tab.Icon aria-hidden="true" width={22} height={22} className="shrink-0" />
       <span className="font-medium leading-[15px]">{tab.label}</span>
     </motion.button>
   );
