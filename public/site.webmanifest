@@ -5,11 +5,11 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#3048f5",
+  "theme_color": "#2748ee",
   "icons": [
     {
-      "src": "/flow-app-icon.png",
-      "sizes": "369x369",
+      "src": "./flow-app-icon.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
